@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fundação Melhor Amigo — proteção, cuidado e novas oportunidades para animais que precisam de uma família.">
+  <title>Fundação Melhor Amigo</title>
+  <style>
+    :root {
+      --green: #245b45;
+      --green-dark: #173f31;
+      --green-soft: #e8f0e9;
+      --cream: #fbf8f1;
+      --orange: #e89a55;
+      --ink: #24332c;
+      --muted: #65736b;
+      --white: #fff;
+      --shadow: 0 16px 40px rgba(27, 58, 43, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button, .button { cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--green-dark); color: #eaf2ec; font-size: .86rem; padding: 8px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(251,248,241,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(36,91,69,.10);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; color: var(--green-dark); letter-spacing: -.04em; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 15px; display: grid; place-items: center; background: var(--green); color: white; font-size: 1.45rem; }
+    .brand-name { font-size: 1.1rem; line-height: 1.1; }
+    .brand-name small { display: block; font-size: .66rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: .92rem; font-weight: 650; color: #43564b; }
+    .nav-links a:hover { color: var(--orange); }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 1.6rem; color: var(--green); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 21px; font-weight: 750; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-light { background: white; color: var(--green-dark); }
+    .button-outline { background: transparent; color: var(--green); border: 1px solid rgba(36,91,69,.28); }
+    .hero { padding: 76px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 850; }
+    .eyebrow:before { content: ""; width: 24px; height: 2px; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.7rem, 5.4vw, 4.8rem); line-height: 1.03; letter-spacing: -.065em; color: var(--green-dark); margin: 18px 0; }
+    h1 span { color: var(--orange); }
+    .hero-copy { color: var(--muted); font-size: 1.1rem; max-width: 510px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { margin-top: 24px; color: var(--muted); font-size: .88rem; }
+    .hero-visual { position: relative; min-height: 440px; }
+    .hero-photo { position: absolute; inset: 0 25px 0 0; border-radius: 48% 48% 25px 25px; overflow: hidden; background: #d9e4d8; box-shadow: var(--shadow); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .floating-note { position: absolute; right: 0; bottom: 35px; background: white; border-radius: 18px; padding: 17px 20px; box-shadow: var(--shadow); max-width: 205px; }
+    .floating-note strong { display: block; color: var(--green); font-size: 1.45rem; }
+    .floating-note span { font-size: .82rem; color: var(--muted); }
+    .paw { position: absolute; right: 4px; top: 18px; font-size: 3rem; transform: rotate(18deg); }
+    .stats { background: var(--green); color: white; padding: 25px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; gap: 20px; }
+    .stat strong { display: block; font-size: 1.8rem; line-height: 1.2; }
+    .stat span { color: #d6e5da; font-size: .9rem; }
+    section { padding: 84px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 35px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.05em; color: var(--green-dark); margin: 13px 0; }
+    .section-heading p { color: var(--muted); margin-bottom: 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .about-image { height: 390px; border-radius: var(--radius); overflow: hidden; background: var(--green-soft); }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+    .about-copy h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.12; letter-spacing: -.05em; color: var(--green-dark); }
+    .about-copy p { color: var(--muted); }
+    .values { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 25px; }
+    .value { background: white; border-radius: 16px; padding: 17px; }
+    .value b { display: block; color: var(--green); margin-bottom: 4px; }
+    .value span { font-size: .88rem; color: var(--muted); }
+    .adoption { background: #f0f4ed; }
+    .section-topline { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 25px; }
+    .filter { border: 1px solid #cbd9ce; color: var(--green); background: transparent; border-radius: 99px; padding: 8px 16px; font-weight: 700; }
+    .filter.active, .filter:hover { background: var(--green); color: white; border-color: var(--green); }
+    .animal-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .animal-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgba(27,58,43,.06); }
+    .animal-card[hidden] { display: none; }
+    .animal-image { height: 230px; position: relative; overflow: hidden; background: #dce6dc; }
+    .animal-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .animal-card:hover .animal-image img { transform: scale(1.04); }
+    .animal-tag { position: absolute; left: 14px; top: 14px; background: white; color: var(--green); border-radius: 99px; padding: 5px 11px; font-size: .75rem; font-weight: 800; }
+    .animal-info { padding: 20px; }
+    .animal-info h3 { color: var(--green-dark); font-size: 1.3rem; margin-bottom: 5px; }
+    .animal-info p { color: var(--muted); font-size: .9rem; min-height: 48px; margin-bottom: 15px; }
+    .animal-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .83rem; color: var(--muted); }
+    .text-link { color: var(--green); font-weight: 800; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .project { padding: 26px; border-radius: 20px; background: white; box-shadow: 0 8px 24px rgba(27,58,43,.05); }
+    .project-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--green-soft); font-size: 1.5rem; margin-bottom: 18px; }
+    .project h3 { color: var(--green-dark); margin-bottom: 8px; }
+    .project p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
+    .impact { background: var(--green-dark); color: white; }
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .impact h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.05em; }
+    .impact p { color: #d2dfd6; }
+    .impact-list { display: grid; gap: 13px; }
+    .impact-item { display: flex; gap: 13px; align-items: flex-start; padding: 15px; background: rgba(255,255,255,.08); border-radius: 15px; }
+    .impact-item b { display: block; }
+    .impact-item span { color: #d2dfd6; font-size: .88rem; }
+    .help-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .help-card { border: 1px solid #e4e9e1; border-radius: 20px; padding: 25px; }
+    .help-card h3 { color: var(--green-dark); }
+    .help-card p { color: var(--muted); font-size: .92rem; min-height: 72px; }
+    .donate-banner { background: #f4e7d8; border-radius: 25px; padding: 38px 42px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .donate-banner h2 { color: var(--green-dark); font-size: clamp(1.8rem,3.5vw,2.6rem); letter-spacing: -.05em; margin-bottom: 8px; }
+    .donate-banner p { color: #6e6a5e; margin: 0; }
+    .contact { background: #f0f4ed; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 45px; }
+    .contact-details p { color: var(--muted); }
+    .contact-line { margin: 18px 0; }
+    .contact-line b { display: block; color: var(--green); }
+    form { background: white; padding: 28px; border-radius: 20px; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; color: var(--green-dark); font-size: .86rem; font-weight: 750; margin-bottom: 6px; }
+    input, textarea, select { width: 100%; padding: 12px 13px; border: 1px solid #d9e2da; border-radius: 11px; background: #fcfdfb; color: var(--ink); outline: none; margin-bottom: 15px; }
+    input:focus, textarea:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,91,69,.10); }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-message { margin: 12px 0 0; color: var(--green); font-weight: 700; font-size: .9rem; }
+    footer { background: #173f31; color: #eaf2ec; padding: 38px 0 22px; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; flex-wrap: wrap; padding-bottom: 28px; }
+    footer .brand { color: white; }
+    footer .brand-name small { color: #b8cabe; }
+    .footer-copy { max-width: 340px; color: #c5d5ca; font-size: .9rem; margin-top: 14px; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; color: #b8cabe; font-size: .82rem; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; background: var(--cream); padding: 22px; flex-direction: column; align-items: stretch; border-bottom: 1px solid #e5e9e2; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav > .button { display: none; }
+      .hero-grid, .about-grid, .impact-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .hero-visual { min-height: 380px; }
+      .animal-grid, .projects-grid, .help-grid { grid-template-columns: repeat(2,1fr); }
+      .section-topline { display: block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .topbar-inner { justify-content: center; text-align: center; }
+      section { padding: 62px 0; }
+      .hero-visual { min-height: 310px; }
+      .hero-photo { right: 12px; }
+      .floating-note { bottom: 12px; padding: 12px 15px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 16px; }
+      .animal-grid, .projects-grid, .help-grid, .values { grid-template-columns: 1fr; }
+      .animal-image { height: 250px; }
+      .donate-banner { padding: 28px 22px; display: block; }
+      .donate-banner .button { margin-top: 20px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      form { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Pôr as patas à obra.</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Fundação Melhor Amigo — início">
+        <span class="brand-mark">🐾</span>
+        <span class="brand-name">Fundação Melhor Amigo<small>Doação de comida</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre">Quem somos</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#ajudar">Como ajudar</a>
+        <a href="#contactos">Contactos</a>
+	<a href="#local">Onde Vai Acontecer</a>
+      </div>
+      <a class="button button-primary" href="#ajudar">Quero ajudar <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Fundação Melhor Amigo</span>
+          <h1>Todos merecem um <span>melhor amigo.</span></h1>
+          <p class="hero-copy">Trabalhamos todos os dias para proteger animais, encontrar famílias responsáveis e construir uma comunidade onde cada vida é respeitada.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://www.cm-tvedras.pt/ambiente/bem-estar-animal">Conhecer animais <span>→</span></a>
+            <a class="button button-outline" href="#sobre">Conhecer a fundação</a>
+          </div>
+          <p class="hero-note">Acolhimento · Saúde · Adoção responsável · Educação</p>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1100&q=85" alt="Cão acompanhado por uma pessoa ao ar livre">
+          </div>
+          <span class="paw" aria-hidden="true">🐾</span>
+          <div class="floating-note"><strong>Um gesto muda tudo.</strong><span>Adotar, acolher ou ajudar faz a diferença.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>365 dias</strong><span>de dedicação por ano</span></div>
+        <div class="stat"><strong>Uma missão</strong><span>proteger e cuidar</span></div>
+        <div class="stat"><strong>Uma família</strong><span>para cada melhor amigo</span></div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85" alt="Dois cães a passear juntos na natureza">
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Quem somos</span>
+          <h2>Mais do que cuidar. É dar uma segunda oportunidade.</h2>
+          <p>A Fundação Melhor Amigo é uma organização não governamental dedicada à proteção e ao bem-estar animal. A nossa missão é acolher animais em situação de vulnerabilidade, apoiar a sua recuperação e ajudá-los a encontrar um lar seguro e permanente.</p>
+          <p>Acreditamos que a mudança começa com empatia, responsabilidade e pequenos gestos feitos em conjunto.</p>
+          <div class="values">
+            <div class="value"><b>♡ Compaixão</b><span>Respeito por cada animal, sem exceção.</span></div>
+            <div class="value"><b>✦ Responsabilidade</b><span>Decisões conscientes e adoções informadas.</span></div>
+            <div class="value"><b>◎ Transparência</b><span>Comunicação clara com a comunidade.</span></div>
+            <div class="value"><b>↗ Comunidade</b><span>O trabalho cresce quando todos participam.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">O nosso trabalho</span>
+          <h2>Pequenas ações. Grandes mudanças.</h2>
+          <p>Desenvolvemos iniciativas para melhorar as condições de vida dos animais e promover uma relação mais responsável com eles.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project"><div class="project-icon">🏡</div><h3>Acolhimento e proteção</h3><p>Apoio temporário a animais em risco, com atenção às suas necessidades e segurança.</p></article>
+          <article class="project"><div class="project-icon">🩺</div><h3>Cuidados veterinários</h3><p>Promoção de cuidados de saúde, vacinação, identificação e acompanhamento veterinário.</p></article>
+          <article class="project"><div class="project-icon">📚</div><h3>Educação e sensibilização</h3><p>Iniciativas educativas sobre bem-estar animal, prevenção do abandono e adoção responsável.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <div class="container impact-grid">
+        <div>
+          <span class="eyebrow" style="color:#f4bd8b">Fazer a diferença</span>
+          <h2>Uma comunidade que cuida é uma comunidade mais forte.</h2>
+          <p>O nosso trabalho depende de pessoas que acreditam que todos os animais merecem segurança, saúde e carinho. Há muitas formas de fazer parte desta missão.</p>
+          <a class="button button-light" href="#ajudar">Descobrir como ajudar →</a>
+        </div>
+        <div class="impact-list">
+          <div class="impact-item"><span>♡</span><div><b>Adota com responsabilidade</b><span>Oferece um lar estável e preparado para receber um animal.</span></div></div>
+          <div class="impact-item"><span>✦</span><div><b>Oferece o teu tempo</b><span>Ajuda em tarefas, eventos, campanhas e ações de sensibilização.</span></div></div>
+          <div class="impact-item"><span>◎</span><div><b>Partilha a nossa missão</b><span>Divulga animais para adoção e iniciativas da fundação.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ajudar">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Participa</span>
+          <h2>Há muitas maneiras de ser um melhor amigo.</h2>
+          <p>Escolhe a forma de participação que melhor se adapta a ti.</p>
+        </div>
+        <div class="help-grid">
+          <article class="help-card"><div class="project-icon">🐾</div><h3>Ser voluntário</h3><p>Disponibiliza algum do teu tempo para apoiar as atividades e os cuidados diários.</p><a class="text-link" href="#contactos">Quero participar →</a></article>
+          <article class="help-card"><div class="project-icon">🏠</div><h3>Família de acolhimento</h3><p>Ajuda temporariamente um animal enquanto aguarda uma adoção definitiva.</p><a class="text-link" href="#contactos">Saber mais →</a></article>
+          <article class="help-card"><div class="project-icon">🎁</div><h3>Fazer um donativo</h3><p>Contribui para alimentação, cuidados veterinários e materiais essenciais.</p><a class="text-link" href="#donativos">Ver donativos →</a></article>
+        </div>
+        <div class="donate-banner" id="donativos" style="margin-top:35px">
+          <div><h2>O teu apoio pode mudar uma vida.</h2><p>Cada contribuição ajuda-nos a continuar a cuidar de quem mais precisa.</p></div>
+          <a class="button button-primary" href="#contactos">Quero contribuir →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="local">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85" alt="Dois cães a passear juntos na natureza">
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Local</span>
+          <h2>Vocé consegue ajudar presencialmente.</h2>
+          <p>Nós, sendo uma organização, temos que ter algum lugar fisicamente acessivel para as pessoas notarem a nossa presença, é por isso que nós vamos fazer uma recolha de alimentos entre outras coisas para doar aos animais em Janeiro, na EB Gaspar Campello (o dia ainda não foi decidido)</p>
+          <div class="values">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contactos">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <span class="eyebrow">Fala connosco</span>
+          <h2 style="font-size:2.6rem;line-height:1.1;letter-spacing:-.05em;color:var(--green-dark)">Estamos aqui para ajudar.</h2>
+          <p>Tens dúvidas sobre voluntariado ou donativos? Envia-nos uma mensagem.</p>
+          <div class="contact-line"><b>✉ Email</b><span>fundacaomelhoramigo@gmail.com</span></div>
+          <div class="contact-line"><b>☎ Telefone</b><span>+351 189 019 958</span></div>
+          <div class="contact-line"><b>⌖ Localização</b><span>Portugal</span></div>
+          <div class="contact-line"><a href="https://docs.google.com/forms/d/e/1FAIpQLSd81rlvQqUuAi48o2w-OMUJM-hUcf6IgNEQKPCL92Kxk3R2jA/viewform?usp=publish-editor">Clique neste texto para aplicar hoje!</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="#inicio"><span class="brand-mark">🐾</span><span class="brand-name">Fundação Melhor Amigo<small>Proteção animal</small></span></a>
+          <p class="footer-copy">Por um futuro em que todos os animais tenham proteção e respeito.</p>
+        </div>
+        <div class="footer-links"><a href="#sobre">Quem somos</a><a href="#projetos">Projetos</a><a href="#contactos">Contactos</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Fundação Melhor Amigo. Todos os direitos reservados.</span><span>Feito com cuidado e respeito pelos animais.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('.filter.active')?.classList.remove('active');
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.animal-card').forEach(card => {
+          card.hidden = filter !== 'todos' && card.dataset.kind !== filter;
+        });
+      });
+    });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
